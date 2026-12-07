@@ -1,4 +1,5 @@
 rbac:
   # Install the convenience admin/editor/viewer ClusterRoles for the
-  # RuntimeConditionsProfile and Fulfillment CRDs. Not tied to any controller.
+  # RuntimeConditionsProfile and RuntimeConditionsFulfillment CRDs. Not tied
+  # to any controller.
   create: true

@@ -1,3 +1,3 @@
 resources:
 - bases/runtimeconditions.io_runtimeconditionsprofiles.yaml
-- bases/runtimeconditions.io_fulfillments.yaml
+- bases/runtimeconditions.io_runtimeconditionsfulfillments.yaml

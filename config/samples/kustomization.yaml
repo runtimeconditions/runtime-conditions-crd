@@ -1,5 +1,5 @@
 ## Append samples of your project ##
 resources:
 - runtimeconditions_v1alpha1_runtimeconditionsprofile.yaml
-- runtimeconditions_v1alpha1_fulfillment.yaml
+- runtimeconditions_v1alpha1_runtimeconditionsfulfillment.yaml
 # +kubebuilder:scaffold:manifestskustomizesamples

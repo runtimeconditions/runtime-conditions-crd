@@ -1,10 +1,11 @@
 # Admin/Editor/Viewer roles for humans and service accounts working with
-# RuntimeConditionsProfile and Fulfillment resources. These are convenience
-# roles for consumers of the CRDs, not RBAC for any controller/manager.
+# RuntimeConditionsProfile and RuntimeConditionsFulfillment resources. These
+# are convenience roles for consumers of the CRDs, not RBAC for any
+# controller/manager.
 resources:
 - runtimeconditionsprofile_admin_role.yaml
 - runtimeconditionsprofile_editor_role.yaml
 - runtimeconditionsprofile_viewer_role.yaml
-- fulfillment_admin_role.yaml
-- fulfillment_editor_role.yaml
-- fulfillment_viewer_role.yaml
+- runtimeconditionsfulfillment_admin_role.yaml
+- runtimeconditionsfulfillment_editor_role.yaml
+- runtimeconditionsfulfillment_viewer_role.yaml

@@ -4,18 +4,18 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.20.1
-  name: fulfillments.runtimeconditions.io
+  name: runtimeconditionsfulfillments.runtimeconditions.io
 spec:
   group: runtimeconditions.io
   names:
-    kind: Fulfillment
-    listKind: FulfillmentList
-    plural: fulfillments
+    kind: RuntimeConditionsFulfillment
+    listKind: RuntimeConditionsFulfillmentList
+    plural: runtimeconditionsfulfillments
     shortNames:
     - rcf
     - rcfulfillment
     - rcfulfillments
-    singular: fulfillment
+    singular: runtimeconditionsfulfillment
   scope: Namespaced
   versions:
   - additionalPrinterColumns:
@@ -35,20 +35,21 @@ spec:
     schema:
       openAPIV3Schema:
         description: |-
-          Fulfillment is a report, written by a platform adapter, of which
-          resources fulfill one Condition of a RuntimeConditionsProfile in one
-          environment.
+          RuntimeConditionsFulfillment is a report, written by a platform adapter,
+          of which resources fulfill one Condition of a RuntimeConditionsProfile in
+          one environment.
 
-          Adapters create a Fulfillment next to the resources they create, and
-          can set an owner reference to the resource that did the work, so the
-          Fulfillment is deleted with it. The owner must be in the same namespace
-          or be cluster-scoped. Several adapters can report on the same Condition,
-          each with its own Fulfillment. Readers such as Backstage only read
-          Fulfillments; fulfillment is never inferred.
+          Adapters create a RuntimeConditionsFulfillment next to the resources they
+          create, and can set an owner reference to the resource that did the work,
+          so the RuntimeConditionsFulfillment is deleted with it. The owner must be
+          in the same namespace or be cluster-scoped. Several adapters can report on
+          the same Condition, each with its own RuntimeConditionsFulfillment.
+          Readers such as Backstage only read RuntimeConditionsFulfillments;
+          fulfillment is never inferred.
 
-          Unlike the profile, which mirrors the Runtime Conditions Profile
-          document field for field, a Fulfillment has no external document to
-          mirror, so it uses a regular spec.
+          Unlike the profile, which mirrors the Runtime Conditions Profile document
+          field for field, a RuntimeConditionsFulfillment has no external document
+          to mirror, so it uses a regular spec.
         properties:
           apiVersion:
             description: |-
@@ -82,8 +83,8 @@ spec:
                 description: |-
                   environment is a free-form label, chosen by the adapter, for where
                   the Condition is fulfilled, e.g. "dev" or "production". It is not
-                  derived from where the Fulfillment lives, and readers compare it as
-                  an exact string.
+                  derived from where the RuntimeConditionsFulfillment lives, and readers
+                  compare it as an exact string.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -95,7 +96,7 @@ spec:
               profileNamespace:
                 description: |-
                   profileNamespace is the namespace of the RuntimeConditionsProfile.
-                  Defaults to the namespace of this Fulfillment.
+                  Defaults to the namespace of this RuntimeConditionsFulfillment.
                 maxLength: 63
                 minLength: 1
                 pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$

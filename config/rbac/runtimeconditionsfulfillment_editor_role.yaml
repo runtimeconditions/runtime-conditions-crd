@@ -1,5 +1,5 @@
 # Convenience ClusterRole for users who need to create/update/delete
-# Fulfillment resources but not manage RBAC for others. Not
+# RuntimeConditionsFulfillment resources but not manage RBAC for others. Not
 # used by any controller in this repo.
 
 apiVersion: rbac.authorization.k8s.io/v1
@@ -8,12 +8,12 @@ metadata:
   labels:
     app.kubernetes.io/name: runtime-conditions-crd
     app.kubernetes.io/managed-by: kustomize
-  name: runtimeconditions-fulfillment-editor-role
+  name: runtimeconditionsfulfillment-editor-role
 rules:
 - apiGroups:
   - runtimeconditions.io
   resources:
-  - fulfillments
+  - runtimeconditionsfulfillments
   verbs:
   - create
   - delete

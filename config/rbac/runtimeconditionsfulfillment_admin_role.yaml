@@ -1,5 +1,5 @@
 # Convenience ClusterRole for users who need full control over
-# Fulfillment resources. Not used by any controller in this
+# RuntimeConditionsFulfillment resources. Not used by any controller in this
 # repo - it's for cluster admins to hand out to people/service accounts.
 
 apiVersion: rbac.authorization.k8s.io/v1
@@ -8,11 +8,11 @@ metadata:
   labels:
     app.kubernetes.io/name: runtime-conditions-crd
     app.kubernetes.io/managed-by: kustomize
-  name: runtimeconditions-fulfillment-admin-role
+  name: runtimeconditionsfulfillment-admin-role
 rules:
 - apiGroups:
   - runtimeconditions.io
   resources:
-  - fulfillments
+  - runtimeconditionsfulfillments
   verbs:
   - '*'

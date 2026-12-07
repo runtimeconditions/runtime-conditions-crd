@@ -1,4 +1,4 @@
-# Convenience ClusterRole for read-only access to Fulfillment
+# Convenience ClusterRole for read-only access to RuntimeConditionsFulfillment
 # resources. Not used by any controller in this repo.
 
 apiVersion: rbac.authorization.k8s.io/v1
@@ -7,12 +7,12 @@ metadata:
   labels:
     app.kubernetes.io/name: runtime-conditions-crd
     app.kubernetes.io/managed-by: kustomize
-  name: runtimeconditions-fulfillment-viewer-role
+  name: runtimeconditionsfulfillment-viewer-role
 rules:
 - apiGroups:
   - runtimeconditions.io
   resources:
-  - fulfillments
+  - runtimeconditionsfulfillments
   verbs:
   - get
   - list

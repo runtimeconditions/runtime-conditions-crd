@@ -74,16 +74,16 @@ type FulfillingResource struct {
 	Automation *FulfillingAutomation `json:"automation,omitempty"`
 }
 
-// FulfillmentSpec reports which resources fulfill one Condition of one
-// profile in one environment.
+// RuntimeConditionsFulfillmentSpec reports which resources fulfill one
+// Condition of one profile in one environment.
 //
-// A Fulfillment refers to the RuntimeConditionsProfile named profileName
-// in namespace profileNamespace (default: the Fulfillment's own
-// namespace) in the same cluster, and to the Condition in it named
-// condition. A Fulfillment in another namespace than its profile is a
-// claim the profile's owners did not make; limit who can create
-// Fulfillments with RBAC.
-type FulfillmentSpec struct {
+// A RuntimeConditionsFulfillment refers to the RuntimeConditionsProfile
+// named profileName in namespace profileNamespace (default: the
+// RuntimeConditionsFulfillment's own namespace) in the same cluster, and to
+// the Condition in it named condition. A RuntimeConditionsFulfillment in
+// another namespace than its profile is a claim the profile's owners did
+// not make; limit who can create RuntimeConditionsFulfillments with RBAC.
+type RuntimeConditionsFulfillmentSpec struct {
 	// profileName is the metadata.name of the RuntimeConditionsProfile.
 	// +required
 	// +kubebuilder:validation:MinLength=1
@@ -91,7 +91,7 @@ type FulfillmentSpec struct {
 	ProfileName string `json:"profileName"`
 
 	// profileNamespace is the namespace of the RuntimeConditionsProfile.
-	// Defaults to the namespace of this Fulfillment.
+	// Defaults to the namespace of this RuntimeConditionsFulfillment.
 	// +optional
 	// +kubebuilder:validation:MinLength=1
 	// +kubebuilder:validation:MaxLength=63
@@ -108,8 +108,8 @@ type FulfillmentSpec struct {
 
 	// environment is a free-form label, chosen by the adapter, for where
 	// the Condition is fulfilled, e.g. "dev" or "production". It is not
-	// derived from where the Fulfillment lives, and readers compare it as
-	// an exact string.
+	// derived from where the RuntimeConditionsFulfillment lives, and readers
+	// compare it as an exact string.
 	// +required
 	// +kubebuilder:validation:MinLength=1
 	// +kubebuilder:validation:MaxLength=63
@@ -134,21 +134,22 @@ type FulfillmentSpec struct {
 // +kubebuilder:selectablefield:JSONPath=`.spec.condition`
 // +kubebuilder:selectablefield:JSONPath=`.spec.environment`
 
-// Fulfillment is a report, written by a platform adapter, of which
-// resources fulfill one Condition of a RuntimeConditionsProfile in one
-// environment.
+// RuntimeConditionsFulfillment is a report, written by a platform adapter,
+// of which resources fulfill one Condition of a RuntimeConditionsProfile in
+// one environment.
 //
-// Adapters create a Fulfillment next to the resources they create, and
-// can set an owner reference to the resource that did the work, so the
-// Fulfillment is deleted with it. The owner must be in the same namespace
-// or be cluster-scoped. Several adapters can report on the same Condition,
-// each with its own Fulfillment. Readers such as Backstage only read
-// Fulfillments; fulfillment is never inferred.
+// Adapters create a RuntimeConditionsFulfillment next to the resources they
+// create, and can set an owner reference to the resource that did the work,
+// so the RuntimeConditionsFulfillment is deleted with it. The owner must be
+// in the same namespace or be cluster-scoped. Several adapters can report on
+// the same Condition, each with its own RuntimeConditionsFulfillment.
+// Readers such as Backstage only read RuntimeConditionsFulfillments;
+// fulfillment is never inferred.
 //
-// Unlike the profile, which mirrors the Runtime Conditions Profile
-// document field for field, a Fulfillment has no external document to
-// mirror, so it uses a regular spec.
-type Fulfillment struct {
+// Unlike the profile, which mirrors the Runtime Conditions Profile document
+// field for field, a RuntimeConditionsFulfillment has no external document
+// to mirror, so it uses a regular spec.
+type RuntimeConditionsFulfillment struct {
 	metav1.TypeMeta `json:",inline"`
 
 	// metadata is a standard object metadata
@@ -157,21 +158,21 @@ type Fulfillment struct {
 
 	// spec is the report.
 	// +required
-	Spec FulfillmentSpec `json:"spec"`
+	Spec RuntimeConditionsFulfillmentSpec `json:"spec"`
 }
 
 // +kubebuilder:object:root=true
 
-// FulfillmentList contains a list of Fulfillment
-type FulfillmentList struct {
+// RuntimeConditionsFulfillmentList contains a list of RuntimeConditionsFulfillment
+type RuntimeConditionsFulfillmentList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitzero"`
-	Items           []Fulfillment `json:"items"`
+	Items           []RuntimeConditionsFulfillment `json:"items"`
 }
 
 func init() {
 	SchemeBuilder.Register(func(s *runtime.Scheme) error {
-		s.AddKnownTypes(SchemeGroupVersion, &Fulfillment{}, &FulfillmentList{})
+		s.AddKnownTypes(SchemeGroupVersion, &RuntimeConditionsFulfillment{}, &RuntimeConditionsFulfillmentList{})
 		return nil
 	})
 }

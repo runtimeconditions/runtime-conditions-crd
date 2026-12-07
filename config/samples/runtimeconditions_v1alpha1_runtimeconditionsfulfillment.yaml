@@ -1,8 +1,9 @@
-## Sample Fulfillment: an adapter reports that a CiliumNetworkPolicy, created
-## by Kratix, fulfills the available-stock-capability Condition of the
-## request-coordinator sample profile in the dev environment.
+## Sample RuntimeConditionsFulfillment: an adapter reports that a
+## CiliumNetworkPolicy, created by Kratix, fulfills the
+## available-stock-capability Condition of the request-coordinator sample
+## profile in the dev environment.
 apiVersion: runtimeconditions.io/v1alpha1
-kind: Fulfillment
+kind: RuntimeConditionsFulfillment
 metadata:
   name: request-coordinator-available-stock-capability-dev
   labels:

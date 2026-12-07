@@ -71,8 +71,8 @@ def main():
 
     with temporary_crd("runtimeconditions.io_runtimeconditionsprofiles.yaml") as template:
         check_profiles(template, check)
-    with temporary_crd("runtimeconditions.io_fulfillments.yaml") as template:
-        check_fulfillments(template, check)
+    with temporary_crd("runtimeconditions.io_runtimeconditionsfulfillments.yaml") as template:
+        check_runtime_conditions_fulfillments(template, check)
         check_field_selectors(template, kubectl)
 
 
@@ -127,7 +127,7 @@ def check_profiles(template, check):
     assert result["conditions"][0]["interface"]["operations"] == ["read", "write"]
 
 
-def check_fulfillments(template, check):
+def check_runtime_conditions_fulfillments(template, check):
     def resource(**changes):
         value = {
             "kind": "CiliumNetworkPolicy",
@@ -148,7 +148,7 @@ def check_fulfillments(template, check):
         }
         spec.update(changes)
         value = dict(copy.deepcopy(template), spec={key: item for key, item in spec.items() if item is not None})
-        return check("fulfillment: " + name, value, accepted)
+        return check("RuntimeConditionsFulfillment: " + name, value, accepted)
 
     result = fixture("full report")
     assert result["spec"]["resources"][0]["automation"] == {"tool": "kratix", "reference": "cnp-promise"}
@@ -183,12 +183,12 @@ def check_fulfillments(template, check):
 
 
 def check_field_selectors(template, kubectl):
-    """Create two Fulfillments in the temporary CRD and select one by spec.profileName.
+    """Create two RuntimeConditionsFulfillments in the temporary CRD and select one by spec.profileName.
 
     They are deleted together with the temporary CRD.
     """
     resource = template["apiVersion"].split("/")[0]
-    plural = "fulfillments." + resource
+    plural = "runtimeconditionsfulfillments." + resource
     for profile in ("request-coordinator", "inventory-service"):
         value = dict(copy.deepcopy(template), spec={
             "profileName": profile,
@@ -205,7 +205,7 @@ def check_field_selectors(template, kubectl):
     ).stdout)
     names = [item["metadata"]["name"] for item in selected["items"]]
     assert names == ["request-coordinator-available-stock-capability-dev"], names
-    print("PASS fulfillment: field selectors on spec.profileName and spec.environment")
+    print("PASS RuntimeConditionsFulfillment: field selectors on spec.profileName and spec.environment")
 
 
 if __name__ == "__main__":

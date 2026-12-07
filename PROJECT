@@ -22,7 +22,7 @@ resources:
     namespaced: true
   domain: ""
   group: runtimeconditions.io
-  kind: Fulfillment
+  kind: RuntimeConditionsFulfillment
   path: github.com/runtimeconditions/runtime-conditions-crd/api/v1alpha1
   version: v1alpha1
 version: "3"
